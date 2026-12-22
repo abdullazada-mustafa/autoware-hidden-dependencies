@@ -2,7 +2,7 @@
 
 A 2025 study of software supply chain security in autonomous vehicles ([Haque et al., arXiv:2509.16899](https://arxiv.org/abs/2509.16899)) ran dependency scanners on Autoware Core. Semgrep's supply chain scan reported **zero** scanned dependencies, and no vulnerable libraries were found.
 
-The most likely reason is that Autoware Core is built on ROS 2 (the Robot Operating System), which lists each package's dependencies in a `package.xml` file. General-purpose scanners read formats such as npm and pip, but not `package.xml`, so these dependencies are not checked.
+The most likely reason is that Autoware Core is built on ROS 2 (the Robot Operating System), which lists each package's dependencies in a `package.xml` file. [Semgrep's documentation](https://docs.semgrep.dev/semgrep-supply-chain/requirements-and-feature-support) lists the file formats its supply chain scan supports, and `package.xml` is not one of them. I have not yet rerun Semgrep to confirm this.
 
 This small script reads every `package.xml` in Autoware Core and counts what is actually declared.
 
@@ -26,6 +26,20 @@ Packages: **75**
 | Different dependencies declared | 200 | **171** |
 | From outside this repository | 134 | **107** |
 | Not part of Autoware at all | 106 | **81** |
+
+### The version from the time of the study
+
+The study came out in September 2025, and Autoware Core has grown since then. The same script on commit [`6330e8a`](https://github.com/autowarefoundation/autoware_core/commit/6330e8aca4dc4eeb578cfd1b6fa35175e73d07c4) (September 20, 2025) gives:
+
+Packages: **65**
+
+| | All dependencies | Runtime only |
+|---|---|---|
+| Different dependencies declared | 163 | **141** |
+| From outside this repository | 104 | **83** |
+| Not part of Autoware at all | 76 | **57** |
+
+The study does not say which commit it scanned, so this is the closest version by date.
 
 ## What counts as a dependency
 
