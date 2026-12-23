@@ -1,0 +1,74 @@
+{
+  "exit_code": 0,
+  "stats": {
+    "findings": 0,
+    "errors": [],
+    "total_time": 34.47762370109558,
+    "unsupported_exts": {
+      ".md": 84,
+      ".rst": 74,
+      ".xml": 118,
+      ".hpp": 358,
+      ".cpp": 268,
+      ".svg": 113,
+      ".yaml": 166,
+      ".txt": 74,
+      ".json": 44,
+      ".py": 25,
+      ".osm": 23,
+      ".cfg": 5,
+      ".xacro": 9,
+      ".dae": 3,
+      ".yml": 2,
+      ".sh": 2,
+      ".cmake": 5,
+      ".js": 1,
+      ".rviz": 2,
+      ".stl": 3,
+      ".in": 1,
+      ".h": 2,
+      ".repos": 1,
+      ".lock": 1
+    },
+    "lockfile_scan_info": {},
+    "parse_rate": {},
+    "engine_requested": "PRO_INTRAFILE",
+    "findings_by_product": {
+      "supply-chain": 0
+    },
+    "supply_chain_stats": {
+      "subprojects_stats": [
+        {
+          "subproject_id": "5a826621954594521d46bcff0fb60afb897da8e6831510ae18e1d0c74b8e39ff",
+          "dependency_sources": [
+            {
+              "kind": [
+                "Manifest",
+                "SetupPy"
+              ],
+              "path": "common\\autoware_interface_spec_lint\\setup.py"
+            }
+          ],
+          "unresolved_reason": "disabled",
+          "errors": []
+        },
+        {
+          "subproject_id": "0379189ed3868632fdfa8337e810aff37bb071e1928ff4d1c1cf39ff7bb2970b",
+          "dependency_sources": [
+            {
+              "kind": [
+                "Manifest",
+                "SetupPy"
+              ],
+              "path": "testing\\autoware_testing\\setup.py"
+            }
+          ],
+          "unresolved_reason": "disabled",
+          "errors": []
+        }
+      ]
+    }
+  },
+  "dependencies": {},
+  "dependency_parser_errors": []
+}
